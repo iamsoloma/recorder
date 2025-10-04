@@ -6,7 +6,7 @@ import (
 )
 
 type Notifier struct {
-	mu  sync.RWMutex
+	mu     sync.RWMutex
 	topics map[string][]chan string
 }
 
@@ -16,7 +16,7 @@ func NewNotifier() *Notifier {
 	}
 }
 
-func (n *Notifier)HandleSubscribe(conn net.Conn, topic string) {
+func (n *Notifier) HandleSubscribe(conn net.Conn, topic string) {
 	ch := make(chan string)
 
 	n.mu.Lock()
@@ -25,13 +25,12 @@ func (n *Notifier)HandleSubscribe(conn net.Conn, topic string) {
 
 	go func() {
 		for msg := range ch {
-			conn.Write([]byte(msg + "\n"))
+			conn.Write([]byte(topic + ": " + msg + "\n"))
 		}
 	}()
 }
 
-
-func (n *Notifier)HandlePublish(topic, message string) {
+func (n *Notifier) HandlePublish(topic, message string) {
 	n.mu.RLock()
 	for _, ch := range n.topics[topic] {
 		ch <- message

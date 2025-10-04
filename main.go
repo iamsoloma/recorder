@@ -40,20 +40,20 @@ func handleConnection(conn net.Conn) {
 		switch cmd {
 		case "SET":
 			if len(args) != 3 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			db.Set(args[1], args[2])
-			fmt.Fprintf(conn, "OK")
+			fmt.Fprintln(conn, "OK")
 		case "GET":
 			if len(args) != 2 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			key := args[1]
 			value, exist := db.Get(key)
 			if !exist {
-				fmt.Fprintln(conn, "NOT FOUND\n")
+				fmt.Fprintln(conn, "NOT FOUND")
 				continue
 			} else {
 				fmt.Fprintln(conn, value)
@@ -61,38 +61,38 @@ func handleConnection(conn net.Conn) {
 
 		case "DEL":
 			if len(args) != 2 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			key := args[1]
 			db.Delete(key)
-			fmt.Fprintln(conn, "OK\n")
+			fmt.Fprintln(conn, "OK")
 		case "EXISTS":
 			if len(args) != 2 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			key := args[1]
 			if db.Exists(key) {
-				fmt.Fprintln(conn, "TRUE\n")
+				fmt.Fprintln(conn, "TRUE")
 			} else {
-				fmt.Fprintln(conn, "FALSE\n")
+				fmt.Fprintln(conn, "FALSE")
 			}
 		case "KEYS":
 			if len(args) != 1 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			keys := db.Keys()
 			if len(keys) == 0 {
-				fmt.Fprintln(conn, "EMPTY\n")
+				fmt.Fprintln(conn, "EMPTY")
 			} else {
 				fmt.Fprintln(conn, strings.Join(keys, ", "))
 			}
 
 		case "EXPIRE":
 			if len(args) != 3 {
-				fmt.Fprintln(conn, "ERROR: wrong arguments\n")
+				fmt.Fprintln(conn, "ERROR: wrong arguments")
 				continue
 			}
 			key := args[1]
@@ -102,7 +102,7 @@ func handleConnection(conn net.Conn) {
 				continue
 			}
 			db.SetExpire(key, duration)
-			fmt.Fprintln(conn, "OK\n")
+			fmt.Fprintln(conn, "OK")
 
 
 		case "SUBSCRIBE":
